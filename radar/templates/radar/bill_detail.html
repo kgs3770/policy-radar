@@ -1,0 +1,78 @@
+{% extends "radar/base.html" %}
+{% load static %}
+{% block title %}{{ bill.title|default:"법안 상세" }} · PolicyRadar{% endblock %}
+{% block page_id %}bill-detail{% endblock %}
+{% block content %}
+<div class="detail-top">
+  <a href="/bills/">← 법안 탐색</a><span>/</span>
+  <span>{{ bill.age }}대</span><span>·</span>
+  <span>의안번호 {{ bill.bill_no|default:"-" }}</span>
+</div>
+
+<div class="detail-grid">
+  <aside class="detail-left">
+    <div class="dl-banner"><span class="ico">✦</span>Reference<br>Relation Network</div>
+    <div class="dl-sec">
+      <h4>▾ Filters (노드 유형)</h4>
+      <ul class="dl-legend">
+        <li><i style="background:#4a556c"></i>선택 법안 (중앙)</li>
+        <li><i style="background:#8b5cf6"></i>유사 법안 (코사인 유사도)</li>
+        <li><i style="background:#06b894"></i>동일 토픽 (TF-IDF 클러스터)</li>
+        <li><i style="background:#0f5fd7"></i>동일 정책 분야</li>
+        <li><i style="background:#f2b705"></i>관련 처리 연도</li>
+        <li><i style="background:#ef5e8a"></i>정당별 표결</li>
+        <li><i style="background:#7c8b5a"></i>관련 키워드</li>
+      </ul>
+    </div>
+    <div class="dl-sec dl-opts">
+      <h4>⚙ Options</h4>
+      <div class="opt">관련도 임계값 <input type="number" id="sim-threshold" min="0" max="1" step="0.05" value="0.10"> <button class="btn" id="sim-apply" style="padding:3px 8px">Go</button></div>
+      <div class="opt"><a href="/api/bills/{{ bill.bill_id }}/" target="_blank" rel="noopener">Export JSON</a></div>
+      <div class="opt"><a href="/api/bills/export/?format=csv{% if bill.bill_no %}&q={{ bill.bill_no }}{% endif %}">Export CSV</a></div>
+      <div class="opt">{% if bill.url %}<a href="{{ bill.url }}" target="_blank" rel="noopener">국회 의안 상세 원문 ↗</a>{% endif %}</div>
+    </div>
+    <div class="dl-sec dl-opts">
+      <h4>▾ 법안 정보</h4>
+      <div class="opt">대수 <span class="tag-age">{{ bill.age }}대</span></div>
+      <div class="opt">의안번호 {{ bill.bill_no|default:"-" }}</div>
+      <div class="opt">표결일 {{ bill.vote_date|date:"Y-m-d"|default:"-" }}</div>
+      <div class="opt">정책 분야<br><span class="badge">{{ bill.field|default:"-" }}</span></div>
+      <div class="opt" style="display:block;line-height:1.6">토픽 라벨<br><span class="small muted">{{ bill.topic_label|default:"-" }}</span></div>
+      <div class="opt" style="display:block;line-height:1.6">TF-IDF 토픽<br><span class="small muted" id="dl-topic-info">-</span></div>
+    </div>
+    <div class="dl-sec dl-opts">
+      <h4>▾ 데이터 안내</h4>
+      <div class="small muted" style="line-height:1.6">연결 = TF-IDF 코사인 유사도 상위 이웃 · 동일 토픽은 k=12 K-Means 클러스터 · 정당별 표결은 본회의 표결 기록 기준</div>
+    </div>
+  </aside>
+
+  <section class="detail-center">
+    <svg id="radial" viewBox="0 0 960 800" width="100%" height="760"></svg>
+    <div class="radial-tools">
+      <button id="radial-zoom-in" title="확대">+</button>
+      <button id="radial-zoom-out" title="축소">−</button>
+    </div>
+  </section>
+
+  <aside class="detail-right">
+    <div class="dr-head">
+      <h2 id="dr-title">{{ bill.title|default:"(제목 미수집)" }}</h2>
+      <div class="meta" id="dr-meta"></div>
+    </div>
+    <div class="dr-tabs" id="dr-tabs">
+      <button class="on" data-tab="reason">제안이유</button>
+      <button data-tab="summary">주요내용</button>
+      <button data-tab="vote">표결 요약</button>
+      <button data-tab="similar">유사 법안</button>
+    </div>
+    <div class="dr-banner"><span id="dr-banner-left">제안이유</span><span id="dr-banner-right">{{ bill.age }}대</span></div>
+    <div class="dr-body" id="dr-body"><div class="empty-state">불러오는 중…</div></div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'radar/vendor/d3.v7.min.js' %}"></script>
+<script>window.POLICYRADAR_BILL_ID = "{{ bill.bill_id }}";</script>
+<script src="{% static 'radar/js/bill_detail.js' %}"></script>
+{% endblock %}

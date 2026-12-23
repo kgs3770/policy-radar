@@ -1,0 +1,93 @@
+{% extends "radar/base.html" %}
+{% load static %}
+{% block title %}토픽 모델링 결과 시각화 · PolicyRadar{% endblock %}
+{% block page_id %}topics{% endblock %}
+{% block content %}
+<div class="topics-layout">
+  <h1>토픽 모델링 결과 시각화 <span class="muted" style="font-size:13px;font-weight:600;margin-left:8px">TF-IDF + Cosine + K-Means + MDS · pyLDAvis 레이아웃 재구성</span></h1>
+
+  <aside class="panel topics-settings">
+    <div class="panel-head">설정</div>
+    <div class="panel-body">
+      <label for="topic-k">토픽 수</label>
+      <input type="number" id="topic-k" value="{{ default_k }}" min="2" max="30">
+      <button class="btn-blue" id="topic-start">토픽 모델링 시작</button>
+      <div class="status" id="topic-status">분석 완료!</div>
+      <div class="ks">
+        사전 계산 모델: k = {{ available_ks|join:", " }}<br>
+        버튼을 누르면 해당 k의 K-Means 클러스터링·MDS 좌표·상위 용어가 즉시 로드됩니다.<br>
+        입력 어휘 {{ '4,000' }}개 · 문서 = 법안명 + Gemini 토픽 라벨 + 키워드 텍스트
+      </div>
+      <div class="ks" style="margin-top:14px;border-top:1px solid #e6e9f0;padding-top:12px">
+        <b>토픽 클러스터 요약</b><br>
+        <div id="topic-summary-list" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="panel topics-main">
+    <div class="panel-head">LDA 시각화 결과 <span class="muted" style="font-weight:500">(scikit-learn TF-IDF + KMeans + Jensen-Shannon MDS)</span></div>
+    <div class="lda-toolbar">
+      <div class="lda-topic-select">
+        <span class="lbl">Selected Topic</span>
+        <input type="text" id="topic-selected" value="1" readonly>
+        <button id="topic-prev">Previous Topic</button>
+        <button id="topic-next">Next Topic</button>
+        <button id="topic-clear">Clear Topic</button>
+      </div>
+      <div class="lda-lambda">
+        <div class="box">Slide to adjust relevance metric:<sup>(2)</sup><br><span id="lambda-val">λ = 0.69</span></div>
+        <div>
+          <input type="range" id="lambda-slider" min="0" max="1" step="0.01" value="0.69">
+          <div class="scale"><span>0.0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1.0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lda-grid">
+      <div>
+        <div class="lda-map-title" id="map-title">Intertopic Distance Map (via multidimensional scaling)</div>
+        <svg id="lda-map" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="lda-legend" style="display:flex;gap:18px;align-items:center;justify-content:center;padding-top:0">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="116" height="104" viewBox="0 0 116 104" aria-hidden="true">
+              <circle cx="58" cy="52" r="47.4" fill="none" stroke="#b5bcc8" stroke-dasharray="2,2"></circle>
+              <circle cx="58" cy="52" r="36.7" fill="none" stroke="#b5bcc8" stroke-dasharray="2,2"></circle>
+              <circle cx="58" cy="52" r="27.3" fill="none" stroke="#b5bcc8" stroke-dasharray="2,2"></circle>
+              <text x="58" y="20" text-anchor="middle" font-size="9.5" fill="#556">10%</text>
+              <text x="86" y="43" text-anchor="start" font-size="9.5" fill="#556">5%</text>
+              <text x="79" y="62" text-anchor="start" font-size="9.5" fill="#556">2%</text>
+            </svg>
+            <div style="font-size:10.5px;color:#444;line-height:1.5"><b>Marginal topic distribution</b><br>버블 면적 = 전체 법안 중 해당 토픽 비중</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="lda-bars-title" id="bars-title">Top-30 Most Relevant Terms for Topic 1</div>
+        <svg id="lda-bars" viewBox="0 0 660 500" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="lda-legend">
+          <div><span class="sw overall"></span>Overall term frequency</div>
+          <div><span class="sw topic"></span>Estimated term frequency within the selected topic</div>
+          <div style="margin-top:4px">1. saliency(term w) = frequency(w) * [sum_t p(t | w) * log(p(t | w) / p(t))] for topics t; see Chuang et. al (2012)</div>
+          <div>2. relevance(term w | topic t) = λ * p(w | t) + (1 - λ) * p(w | t)/p(w); see Sievert &amp; Shirley (2014) — 로그 스케일로 순위화</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel topic-bills" style="grid-column: 1 / -1">
+    <div class="head">
+      <div><b id="topic-bills-title">토픽 1 관련 법안</b> <span class="muted small" id="topic-bills-meta"></span></div>
+      <a class="btn" id="topic-bills-link" href="/bills/?topic=0">이 토픽 법안 전체 보기 →</a>
+    </div>
+    <div class="list" id="topic-bills-list"><div class="empty-state">토픽을 불러오는 중…</div></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'radar/vendor/d3.v7.min.js' %}"></script>
+<script>
+  window.POLICYRADAR_TOPICS = { defaultK: {{ default_k }} };
+</script>
+<script src="{% static 'radar/js/topics.js' %}"></script>
+{% endblock %}

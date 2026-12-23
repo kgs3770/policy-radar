@@ -1,0 +1,389 @@
+{
+  "snapshot_date": "2025-05-01",
+  "kpi": {
+    "passed": 8023,
+    "voted": 7237,
+    "analyzed": 6542,
+    "vote_records": 2155210,
+    "yes": 1491211,
+    "no": 15576,
+    "abstain": 40698,
+    "absent": 607725,
+    "yes_share": 69.19,
+    "yes_rate": 98.97,
+    "voted_rate": 90.2,
+    "analyzed_rate": 81.54,
+    "avg_bill_yes_rate": 98.99,
+    "contested_bills": 2357,
+    "contested_rate": 32.57,
+    "members": 942
+  },
+  "by_age": [
+    {
+      "age": 20,
+      "passed": 3767,
+      "voted": 3399,
+      "analyzed": 3050,
+      "vote_records": 1009168,
+      "yes": 657040,
+      "no": 5214,
+      "abstain": 18285,
+      "absent": 328629,
+      "yes_share": 65.11,
+      "yes_rate": 99.21,
+      "voted_rate": 90.23,
+      "avg_bill_yes_rate": 99.2
+    },
+    {
+      "age": 21,
+      "passed": 3550,
+      "voted": 3207,
+      "analyzed": 2938,
+      "vote_records": 956742,
+      "yes": 684168,
+      "no": 7784,
+      "abstain": 19917,
+      "absent": 244873,
+      "yes_share": 71.51,
+      "yes_rate": 98.88,
+      "voted_rate": 90.34,
+      "avg_bill_yes_rate": 98.91
+    },
+    {
+      "age": 22,
+      "passed": 706,
+      "voted": 631,
+      "analyzed": 554,
+      "vote_records": 189300,
+      "yes": 150003,
+      "no": 2578,
+      "abstain": 2496,
+      "absent": 34223,
+      "yes_share": 79.24,
+      "yes_rate": 98.31,
+      "voted_rate": 89.38,
+      "avg_bill_yes_rate": 98.28
+    }
+  ],
+  "tfidf": {
+    "n_docs": 6542,
+    "n_terms": 4000,
+    "nnz": 187192
+  },
+  "topic_model": {
+    "k": 12,
+    "topics": [
+      {
+        "id": 1,
+        "size": 292,
+        "share": 0.0446,
+        "label": "임차인 · 민간임대주택 · 임대사업자"
+      },
+      {
+        "id": 2,
+        "size": 215,
+        "share": 0.0329,
+        "label": "공무원 · 의제 · 형법"
+      },
+      {
+        "id": 3,
+        "size": 1035,
+        "share": 0.1582,
+        "label": "육성 · 기본계획 · 진흥"
+      },
+      {
+        "id": 4,
+        "size": 175,
+        "share": 0.0268,
+        "label": "중소기업 · 중견기업 · 사업전환"
+      },
+      {
+        "id": 5,
+        "size": 2024,
+        "share": 0.3094,
+        "label": "교육 · 학교 · 학생"
+      },
+      {
+        "id": 6,
+        "size": 421,
+        "share": 0.0644,
+        "label": "과태료 · 만원 · 위반"
+      },
+      {
+        "id": 7,
+        "size": 1626,
+        "share": 0.2485,
+        "label": "위반 · 벌금 · 안전"
+      },
+      {
+        "id": 8,
+        "size": 86,
+        "share": 0.0131,
+        "label": "벌금형 · 법정형 · 징역"
+      },
+      {
+        "id": 9,
+        "size": 244,
+        "share": 0.0373,
+        "label": "장애인 · 청소년 · 아동"
+      },
+      {
+        "id": 10,
+        "size": 176,
+        "share": 0.0269,
+        "label": "결격사유 · 피한정후견인 · 피성년후견인"
+      },
+      {
+        "id": 11,
+        "size": 118,
+        "share": 0.018,
+        "label": "일본식 · 이해 · 표현"
+      },
+      {
+        "id": 12,
+        "size": 130,
+        "share": 0.0199,
+        "label": "민원 · 신고수리 · 통지"
+      }
+    ]
+  },
+  "similarity_pairs": 65307,
+  "similarity_min_score": 0.12,
+  "trend_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "top_fields": [
+    {
+      "field": "복지·보건·의료",
+      "count": 1107,
+      "share": 16.92,
+      "voted": 1102,
+      "yes_rate": 99.68,
+      "by_age": {
+        "20": 499,
+        "21": 504,
+        "22": 104
+      },
+      "order": 3
+    },
+    {
+      "field": "환경·에너지·기후",
+      "count": 754,
+      "share": 11.53,
+      "voted": 753,
+      "yes_rate": 99.4,
+      "by_age": {
+        "20": 366,
+        "21": 323,
+        "22": 65
+      },
+      "order": 8
+    },
+    {
+      "field": "국토·건설·주택",
+      "count": 626,
+      "share": 9.57,
+      "voted": 625,
+      "yes_rate": 98.99,
+      "by_age": {
+        "20": 305,
+        "21": 291,
+        "22": 30
+      },
+      "order": 0
+    },
+    {
+      "field": "법무·치안·시민권",
+      "count": 452,
+      "share": 6.91,
+      "voted": 452,
+      "yes_rate": 98.96,
+      "by_age": {
+        "20": 220,
+        "21": 184,
+        "22": 48
+      },
+      "order": 4
+    },
+    {
+      "field": "조세·재정",
+      "count": 449,
+      "share": 6.86,
+      "voted": 447,
+      "yes_rate": 98.82,
+      "by_age": {
+        "20": 206,
+        "21": 208,
+        "22": 35
+      },
+      "order": 1
+    },
+    {
+      "field": "경제·산업·중소기업",
+      "count": 402,
+      "share": 6.14,
+      "voted": 401,
+      "yes_rate": 99.39,
+      "by_age": {
+        "20": 191,
+        "21": 182,
+        "22": 29
+      },
+      "order": 15
+    }
+  ],
+  "rising": [
+    {
+      "term": "세입예산",
+      "c2023": 3,
+      "c2024": 17,
+      "rate2023": 0.1,
+      "rate2024": 1.0,
+      "growth": 1.48,
+      "total": 66,
+      "fields": {}
+    },
+    {
+      "term": "과도",
+      "c2023": 10,
+      "c2024": 25,
+      "rate2023": 0.4,
+      "rate2024": 1.5,
+      "growth": 1.32,
+      "total": 154,
+      "fields": {}
+    },
+    {
+      "term": "학생",
+      "c2023": 13,
+      "c2024": 27,
+      "rate2023": 0.5,
+      "rate2024": 1.6,
+      "growth": 1.18,
+      "total": 153,
+      "fields": {}
+    },
+    {
+      "term": "재지정",
+      "c2023": 0,
+      "c2024": 10,
+      "rate2023": 0.0,
+      "rate2024": 0.6,
+      "growth": 1.18,
+      "total": 21,
+      "fields": {}
+    },
+    {
+      "term": "국회법",
+      "c2023": 4,
+      "c2024": 14,
+      "rate2023": 0.1,
+      "rate2024": 0.8,
+      "growth": 1.07,
+      "total": 78,
+      "fields": {}
+    }
+  ],
+  "new_entrants": [
+    {
+      "term": "적용관계",
+      "first_year": 2023,
+      "total": 21,
+      "yearly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        5,
+        2
+      ],
+      "fields": {}
+    },
+    {
+      "term": "국가유산",
+      "first_year": 2023,
+      "total": 14,
+      "yearly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        2,
+        2
+      ],
+      "fields": {}
+    },
+    {
+      "term": "무형유산",
+      "first_year": 2023,
+      "total": 13,
+      "yearly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        2,
+        1
+      ],
+      "fields": {}
+    },
+    {
+      "term": "전세사기",
+      "first_year": 2023,
+      "total": 12,
+      "yearly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        1,
+        2
+      ],
+      "fields": {}
+    },
+    {
+      "term": "국채",
+      "first_year": 2022,
+      "total": 7,
+      "yearly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "fields": {}
+    }
+  ],
+  "elapsed_sec": 28.1
+}

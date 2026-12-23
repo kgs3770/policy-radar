@@ -1,0 +1,18 @@
+{% extends "radar/base.html" %}
+{% block title %}정책 키워드 변화 분석 보고서 · PolicyRadar{% endblock %}
+{% block page_id %}report{% endblock %}
+{% block content %}
+<div class="report-wrap">
+  <div class="bills-head">
+    <div>
+      <h1>정책 키워드 변화 분석 보고서</h1>
+      <p><code>scripts/build_analytics.py</code> 가 생성한 Markdown 보고서(<code>reports/policy_trend_report.md</code>)의 웹 뷰입니다.</p>
+    </div>
+    <div class="report-actions">
+      <a class="btn blue" href="/trends/">← 이슈 변화 분석으로</a>
+      <a class="btn" href="/report/download/">Markdown 다운로드 ↓</a>
+    </div>
+  </div>
+  <article class="card report-card">{{ report_html }}</article>
+</div>
+{% endblock %}

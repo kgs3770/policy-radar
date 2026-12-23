@@ -1,0 +1,74 @@
+{% extends "radar/base.html" %}
+{% load static %}
+{% block title %}정책 이슈 변화 분석 · PolicyRadar{% endblock %}
+{% block page_id %}trends{% endblock %}
+{% block content %}
+<div class="trends-head">
+  <div>
+    <h1>정책 이슈 변화 분석</h1>
+    <p>키워드별 연도·월별 언급 추이, 급상승·신규 등장 이슈, 지속 증가 분야 — 표결일 기준(2016-06 ~ 2025-05) · 가결 법률안 {{ '6,542' }}건 키워드 분석</p>
+  </div>
+  <div class="report-actions">
+    <a class="btn blue" href="/report/">정책 키워드 변화 분석 보고서 보기</a>
+    <a class="btn" href="/report/download/">Markdown 다운로드 ↓</a>
+  </div>
+</div>
+
+<div class="kpi-strip" id="trend-kpis"></div>
+
+<div class="trends-grid">
+  <div class="card kpi-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div class="kpi-title"><span>키워드별 언급 추이</span><span class="unit">(언급 법안 수)</span></div>
+      <div class="seg" id="trend-gran">
+        <button data-g="year" class="on">연도별</button>
+        <button data-g="month">월별</button>
+      </div>
+    </div>
+    <div class="kw-chip-row" id="kw-chips"></div>
+    <svg id="trend-line" viewBox="0 0 800 360" width="100%" height="360"></svg>
+    <div class="hint">칩을 눌러 키워드를 최대 5개까지 비교할 수 있습니다. 키워드 행을 클릭하면 아래에 관련 법안이 표시됩니다.</div>
+  </div>
+
+  <div class="dash-grid" style="grid-template-columns:1fr;gap:14px">
+    <div class="card kpi-card">
+      <div class="kpi-title"><span>급상승 키워드</span><span class="unit">(2023 → 2024 · 1,000건당 언급률)</span></div>
+      <div class="kpi-note">• 2024년 언급 4건 이상 · 연도별 전체 법안 수로 정규화한 증가율</div>
+      <div id="trend-rising" style="margin-top:6px"></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-title"><span>신규 등장 이슈</span><span class="unit">(2022년 이후 첫 등장 · 상위 12)</span></div>
+      <div id="trend-new" style="margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="trends-grid" style="margin-top:16px">
+  <div class="card kpi-card">
+    <div class="kpi-title"><span>정책 키워드 TOP 40</span><span class="unit">(전체 기간 문서빈도)</span></div>
+    <div class="kpi-note">• 행을 클릭하면 관련 법안 목록이 아래에 표시됩니다</div>
+    <div class="kw-list" id="trend-kw-list"></div>
+  </div>
+  <div class="card kpi-card">
+    <div class="kpi-title"><span>지속 증가 분야</span><span class="unit">(2024년 비중 − 2023년 비중)</span></div>
+    <div class="kpi-note">• 정책 분야는 키워드 사전 자체 분류 · 연도별 분석 법안 중 해당 분야 비중(%)</div>
+    <div id="trend-fields" style="margin-top:6px"></div>
+  </div>
+</div>
+
+<div class="card kpi-card trend-bills" style="margin-top:16px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <div class="kpi-title"><span id="trend-bills-title">관련 법안</span><span class="unit" id="trend-bills-meta"></span></div>
+    <a class="btn" id="trend-bills-link" href="/bills/">법안 탐색에서 전체 보기 →</a>
+  </div>
+  <div id="trend-bills-list" style="margin-top:6px"><div class="empty-state">위 목록에서 키워드를 클릭하면 해당 키워드가 언급된 가결 법안이 표시됩니다.</div></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'radar/vendor/d3.v7.min.js' %}"></script>
+<script>
+  window.POLICYRADAR_TRENDS = {{ trends_json|default:"{}" }};
+</script>
+<script src="{% static 'radar/js/trends.js' %}"></script>
+{% endblock %}

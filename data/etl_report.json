@@ -1,0 +1,49 @@
+{
+  "generated_by": "scripts/ingest_laws_radar.py",
+  "source_repo": "https://github.com/kgs3770/laws-radar",
+  "snapshot_date": "2025-05-01",
+  "counts": {
+    "passed_bills": 8023,
+    "voted_bills": 7237,
+    "analyzed_bills": 6542,
+    "vote_records": 2155210,
+    "vote_yes": 1491211,
+    "vote_no": 15576,
+    "vote_abstain": 40698,
+    "vote_absent": 607725,
+    "members": 942,
+    "party_vote_stats": 37,
+    "bill_party_votes": 92573
+  },
+  "by_age": {
+    "20": {
+      "passed_bills": 3767,
+      "voted_bills": 3399,
+      "analyzed_bills": 3050,
+      "vote_records": 1009168,
+      "yes": 657040
+    },
+    "21": {
+      "passed_bills": 3550,
+      "voted_bills": 3207,
+      "analyzed_bills": 2938,
+      "vote_records": 956742,
+      "yes": 684168
+    },
+    "22": {
+      "passed_bills": 706,
+      "voted_bills": 631,
+      "analyzed_bills": 554,
+      "vote_records": 189300,
+      "yes": 150003
+    }
+  },
+  "limitations": [
+    "원본 데이터는 가결(원안/수정가결) 법률안만 포함한다. 전체 발의 법안 목록이 없어 '발의 대비 가결률'은 제공하지 않는다.",
+    "법안별 소관위원회 컬럼이 원본에 없어, 키워드 사전 기반 16개 '정책 분야'(자체 분류)로 대체한다.",
+    "8,023건 중 6,542건(81.5%)만 키워드/요약 텍스트가 있다. 나머지는 의안번호·대수·표결 결과만 있다.",
+    "22대 데이터는 최종 표결일 2025-05-01 까지만 수록되어 있다.",
+    "preprocessing/bill_summary/PDF_summary/*.csv 는 의안번호가 BILL_NO와 일치하지 않아(578건 중 1건) 사용하지 않았다."
+  ],
+  "elapsed_sec": 47.2
+}

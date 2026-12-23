@@ -1,0 +1,64 @@
+{% extends "radar/base.html" %}
+{% load static %}
+{% block title %}한눈에 보는 정책 통계 · PolicyRadar{% endblock %}
+{% block page_id %}dashboard{% endblock %}
+{% block content %}
+<div class="dash-head">
+  <h1>한눈에 보는 정책 통계</h1>
+  <span class="ver">PolicyRadar · 국회 의안 데이터 재분석</span>
+  <div class="spacer"></div>
+  <span class="snapshot-pill">기준일 {{ DATA_SNAPSHOT_DATE }} · 최종 표결일 기준</span>
+</div>
+
+<div class="limit-note">
+  <b>데이터 안내</b> · 원본 <code>kgs3770/laws-radar</code>의 <b>가결(원안·수정가결) 법률안 8,023건</b>과 <b>본회의 표결 기록 2,155,210건</b>을 집계했습니다.
+  전체 발의 법안 목록·법안별 소관위원회 컬럼은 원본에 없어, <b>정책 분야는 키워드 사전 기반 자체 분류(16개 분야)</b>이며
+  “발의 대비 가결률”은 제공하지 않습니다. 제22대는 2025-05-01까지 수집분입니다.
+</div>
+
+<div class="tabbar" id="main-tabs" role="tablist">
+  <button class="tab on" data-tab="summary">현재 대수 현황</button>
+  <button class="tab" data-tab="compare">역대 대수 비교</button>
+  <button class="tab" data-tab="top">가결 법률안 TOP</button>
+  <button class="tab" data-tab="fields">정책 분야·키워드</button>
+</div>
+
+<div class="filter-row">
+  <span style="font-weight:700">대수 필터</span>
+  <div class="seg" id="age-seg">
+    <button data-age="" class="on">전체 (20~22대)</button>
+    <button data-age="20">제20대</button>
+    <button data-age="21">제21대</button>
+    <button data-age="22">제22대</button>
+  </div>
+  <span id="filter-summary" class="muted"></span>
+  <span style="margin-left:auto" class="hint">모든 수치는 원본 CSV 집계값이며, 차트/표는 대수 필터에 즉시 반응합니다.</span>
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<section class="dash-panel on" id="panel-summary">
+  <div class="subtabs" id="sub-tabs">
+    <button class="sub on" data-sub="overview">가결 법률안 요약 통계</button>
+    <button class="sub" data-sub="vote">표결 결과 현황</button>
+    <button class="sub" data-sub="field">정책 분야별 현황</button>
+    <button class="sub" data-sub="party">정당별 표결 성향</button>
+    <button class="sub" data-sub="year">연도별 처리 추이</button>
+    <button class="sub" data-sub="top">TOP 법안</button>
+  </div>
+  <div class="sub-panel" id="sub-overview"></div>
+  <div class="sub-panel" id="sub-vote" style="display:none"></div>
+  <div class="sub-panel" id="sub-field" style="display:none"></div>
+  <div class="sub-panel" id="sub-party" style="display:none"></div>
+  <div class="sub-panel" id="sub-year" style="display:none"></div>
+  <div class="sub-panel" id="sub-top" style="display:none"></div>
+</section>
+
+<section class="dash-panel" id="panel-compare"></section>
+<section class="dash-panel" id="panel-top"></section>
+<section class="dash-panel" id="panel-fields"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'radar/vendor/d3.v7.min.js' %}"></script>
+<script src="{% static 'radar/js/dashboard.js' %}"></script>
+{% endblock %}

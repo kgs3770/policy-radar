@@ -1,0 +1,41 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title }} · PolicyRadar{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'radar/css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}theme-light{% endblock %}" data-page="{% block page_id %}{% endblock %}">
+{% block header %}
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>
+    <span class="brand-name">PolicyRadar</span>
+    <span class="brand-sub">국회 의안 정책 분석</span>
+  </a>
+  <nav class="mainnav" aria-label="주요 메뉴">
+    <a href="{% url 'dashboard' %}" class="{% if active == 'dashboard' %}on{% endif %}">통계 대시보드</a>
+    <a href="{% url 'network' %}" class="{% if active == 'network' %}on{% endif %}">정책 네트워크</a>
+    <a href="{% url 'topics' %}" class="{% if active == 'topics' %}on{% endif %}">토픽 거리맵</a>
+    <a href="{% url 'trends' %}" class="{% if active == 'trends' %}on{% endif %}">이슈 변화</a>
+    <a href="{% url 'bills' %}" class="{% if active == 'bills' %}on{% endif %}">법안 탐색</a>
+  </nav>
+  <div class="topbar-meta">
+    <span class="snapshot-pill">데이터 기준일 {{ DATA_SNAPSHOT_DATE }}</span>
+  </div>
+</header>
+{% endblock %}
+<main class="{% block main_class %}page-wrap{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+{% block footer %}
+<footer class="site-footer">
+  <span>PolicyRadar · 국회 의안 데이터(제20·21·22대 가결 법률안 {{ '8,023' }}건 / 표결 기록 {{ '2,155,210' }}건) 재분석 플랫폼</span>
+  <span>원본 수집: <a href="https://github.com/kgs3770/laws-radar" target="_blank" rel="noopener">kgs3770/laws-radar</a> · 국회 의안정보 OpenAPI</span>
+</footer>
+{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Django
+staticfiles/
+*.log
+server.log
+server.pid
+
+# PolicyRadar generated database (rebuild with scripts/run_all.sh)
+data/*.sqlite3
+data/*.sqlite3-journal
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+data/updates/
+
+# Local laws-radar checkout used by the ETL
+laws-radar-ref/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary review crops (kept out of the repo; final screenshots live in docs/screenshots)
+docs/screenshots/_*

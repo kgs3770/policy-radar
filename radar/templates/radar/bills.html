@@ -1,0 +1,113 @@
+{% extends "radar/base.html" %}
+{% load humanize %}
+{% block title %}법안 탐색 · PolicyRadar{% endblock %}
+{% block page_id %}bills{% endblock %}
+{% block content %}
+<div class="bills-head">
+  <div>
+    <h1>법안 탐색</h1>
+    <p>제20·21·22대 가결 법률안 {{ total }}건 · 법안명·의안번호·키워드 검색, 정책 분야·대수·연도 필터, 표결 결과 확인</p>
+  </div>
+  <div class="report-actions">
+    <a class="btn" href="/api/bills/export/?format=csv{% if base_qs %}&{{ base_qs }}{% endif %}">CSV 내보내기</a>
+    <a class="btn" href="/api/bills/export/?format=json{% if base_qs %}&{{ base_qs }}{% endif %}">JSON 내보내기</a>
+  </div>
+</div>
+
+<form class="card search-form" method="get" action="/bills/">
+  <input type="text" name="q" value="{{ query }}" placeholder="법안명 · 의안번호 · 키워드 검색 (예: 주택, 2208859, 안전)">
+  <select name="field">
+    <option value="all">전체 정책 분야</option>
+    {% for f in fields %}<option value="{{ f }}" {% if sel_field == f %}selected{% endif %}>{{ f }}</option>{% endfor %}
+  </select>
+  <select name="age">
+    <option value="">전체 대수</option>
+    <option value="20" {% if sel_age == '20' %}selected{% endif %}>제20대</option>
+    <option value="21" {% if sel_age == '21' %}selected{% endif %}>제21대</option>
+    <option value="22" {% if sel_age == '22' %}selected{% endif %}>제22대</option>
+  </select>
+  <select name="year">
+    <option value="">전체 연도</option>
+    {% for y in years %}<option value="{{ y }}" {% if sel_year == y|stringformat:"s" %}selected{% endif %}>{{ y }}년</option>{% endfor %}
+  </select>
+  <select name="sort">
+    <option value="date" {% if sel_sort == 'date' %}selected{% endif %}>최신 표결일순</option>
+    <option value="no" {% if sel_sort == 'no' %}selected{% endif %}>반대표 많은순</option>
+    <option value="yes" {% if sel_sort == 'yes' %}selected{% endif %}>찬성표 많은순</option>
+    <option value="yes_rate" {% if sel_sort == 'yes_rate' %}selected{% endif %}>찬성률 낮은순</option>
+    <option value="title" {% if sel_sort == 'title' %}selected{% endif %}>법안명순</option>
+  </select>
+  <select name="analyzed">
+    <option value="1" {% if sel_analyzed != '0' %}selected{% endif %}>요약·키워드 보유 법안</option>
+    <option value="0" {% if sel_analyzed == '0' %}selected{% endif %}>전체 가결 법안 포함</option>
+  </select>
+  <button class="btn primary" type="submit">검색</button>
+</form>
+
+<div class="card" style="padding:6px 14px 12px">
+  <table class="data bills-table">
+    <thead>
+      <tr>
+        <th class="c">대수</th>
+        <th>법률안</th>
+        <th>정책 분야</th>
+        <th class="c">표결일</th>
+        <th class="c">표결 결과 (찬성/반대/기권/불참)</th>
+        <th class="r">찬성률</th>
+        <th class="r">의안번호</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for b in page_obj.object_list %}
+      <tr>
+        <td class="c"><span class="tag-age">{{ b.age }}대</span></td>
+        <td class="title">
+          <a href="/bills/{{ b.bill_id }}/">{{ b.title|default:"(제목 미수집)" }}</a>
+          {% if b.summary_short %}<div class="muted small" style="margin-top:2px">{{ b.summary_short|truncatechars:110 }}</div>{% endif %}
+        </td>
+        <td>{% if b.field %}<span class="badge">{{ b.field }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+        <td class="c">{{ b.vote_date|date:"Y-m-d"|default:"-" }}</td>
+        <td class="c">
+          {% if b.vote_total %}
+            <div class="vote-mini">
+              <span>{{ b.vote_yes|intcomma }}</span>
+              <div class="bar"><i style="width:{% widthratio b.vote_yes b.vote_yes|add:b.vote_no 100 %}%"></i></div>
+              <span class="muted">반대 {{ b.vote_no }}</span>
+            </div>
+          {% else %}<span class="muted">표결 기록 없음</span>{% endif %}
+        </td>
+        <td class="r"><b>{% if b.yes_rate is not None %}{{ b.yes_rate }}%{% else %}-{% endif %}</b></td>
+        <td class="r"><span class="muted">{{ b.bill_no|default:"-" }}</span></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7"><div class="empty-state">조건에 맞는 법안이 없습니다. 검색어나 필터를 바꿔 보세요.</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="pager">
+  {% if page_obj.has_previous %}
+    <a href="?{% if base_qs %}{{ base_qs }}&{% endif %}page=1">«</a>
+    <a href="?{% if base_qs %}{{ base_qs }}&{% endif %}page={{ page_obj.previous_page_number }}">‹</a>
+  {% else %}
+    <span class="off">«</span><span class="off">‹</span>
+  {% endif %}
+  {% for num in page_range %}
+    {% if num == page_obj.paginator.ELLIPSIS %}
+      <span class="off">{{ num }}</span>
+    {% elif num == page_obj.number %}
+      <span class="cur">{{ num }}</span>
+    {% else %}
+      <a href="?{% if base_qs %}{{ base_qs }}&{% endif %}page={{ num }}">{{ num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}
+    <a href="?{% if base_qs %}{{ base_qs }}&{% endif %}page={{ page_obj.next_page_number }}">›</a>
+    <a href="?{% if base_qs %}{{ base_qs }}&{% endif %}page={{ page_obj.paginator.num_pages }}">»</a>
+  {% else %}
+    <span class="off">›</span><span class="off">»</span>
+  {% endif %}
+</div>
+<div class="hint" style="text-align:center">전체 {{ total }}건 중 {{ page_obj.start_index }}–{{ page_obj.end_index }} · 페이지당 {{ page_obj.paginator.per_page }}건</div>
+{% endblock %}

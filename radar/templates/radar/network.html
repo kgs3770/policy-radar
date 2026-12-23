@@ -1,0 +1,84 @@
+{% extends "radar/base.html" %}
+{% load static %}
+{% block title %}정책 네트워크 그래프 · PolicyRadar{% endblock %}
+{% block body_class %}theme-dark{% endblock %}
+{% block page_id %}network{% endblock %}
+{% block main_class %}net-layout{% endblock %}
+{% block content %}
+<aside class="net-side">
+  <h1>PolicyRadar / 정책 네트워크</h1>
+  <div>
+    <label class="fld" for="net-field">분야</label>
+    <select id="net-field">
+      <option value="all">전체 분야</option>
+      {% for f in fields_options %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="fld" for="net-topic">토픽 클러스터 (TF-IDF + K-Means)</label>
+    <select id="net-topic">
+      <option value="all">전체 토픽</option>
+      <option value="0">토픽 1</option><option value="1">토픽 2</option><option value="2">토픽 3</option>
+      <option value="3">토픽 4</option><option value="4">토픽 5</option><option value="5">토픽 6</option>
+      <option value="6">토픽 7</option><option value="7">토픽 8</option><option value="8">토픽 9</option>
+      <option value="9">토픽 10</option><option value="10">토픽 11</option><option value="11">토픽 12</option>
+    </select>
+  </div>
+  <div>
+    <label class="fld" for="net-search">법안 검색</label>
+    <input type="text" id="net-search" placeholder="법안명으로 검색 (예: 주택, 안전)" autocomplete="off">
+  </div>
+
+  <div class="net-slider">
+    <div class="row"><span>줌</span><b id="net-zoom-val">50</b></div>
+    <input type="range" id="net-zoom" min="20" max="120" value="50" step="1">
+  </div>
+  <div class="net-slider">
+    <div class="row"><span>관련도 임계값</span><b id="net-th-val">0.22</b></div>
+    <input type="range" id="net-threshold" min="12" max="60" value="22" step="1">
+    <div class="hint">값을 올리면 코사인 유사도가 낮은 연결(엣지)이 사라지고, 연결이 없는 노드도 숨겨집니다.</div>
+  </div>
+  <div class="net-slider">
+    <div class="row"><span>라벨을 표시할 수</span><b id="net-label-val">10</b></div>
+    <input type="range" id="net-labels" min="0" max="40" value="10" step="1">
+    <div class="hint">값을 올리면 라벨이 늘어납니다. 연결 수가 많은 법안부터 표시됩니다.</div>
+  </div>
+  <div class="net-slider">
+    <div class="row"><span>호버 시 관련 법안 라벨</span><b id="net-hover-val">30%</b></div>
+    <input type="range" id="net-hover" min="0" max="100" value="30" step="5">
+    <div class="hint">커서를 올린 법안과 연결된 법안 중 라벨을 표시할 비율입니다.</div>
+  </div>
+
+  <div class="net-btns">
+    <button class="link" id="net-back">← 이전</button>
+    <button class="btn" id="net-reset">리셋</button>
+  </div>
+  <div class="foot-note">
+    노드를 클릭하면 연결된 법안이 강조되고 상세 화면으로 이동할 수 있습니다.<br>
+    연결 = TF-IDF 코사인 유사도 상위 이웃 · 노드 색 = 토픽 클러스터(12개) · 데이터 기준일 {{ DATA_SNAPSHOT_DATE }} · 원본 kgs3770/laws-radar
+  </div>
+</aside>
+
+<section class="net-stage" id="net-stage">
+  <div class="net-overlay-top">
+    <a href="/network/" class="on">시각화 그래프</a>
+    <a href="/bills/">법안 탐색</a>
+  </div>
+  <div class="net-legend" id="net-legend"></div>
+  <canvas id="network-canvas"></canvas>
+  <div class="net-tooltip" id="net-tooltip"></div>
+  <div class="net-detail" id="net-detail">
+    <button class="close" id="net-detail-close">×</button>
+    <h3 id="net-detail-title"></h3>
+    <div class="meta" id="net-detail-meta"></div>
+    <div class="links"><a id="net-detail-link" href="#">상세 화면으로 이동 →</a></div>
+    <div class="rel" id="net-detail-rel"></div>
+  </div>
+  <div class="net-stats" id="net-stats">불러오는 중…</div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'radar/vendor/d3.v7.min.js' %}"></script>
+<script src="{% static 'radar/js/network.js' %}"></script>
+{% endblock %}
